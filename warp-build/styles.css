@@ -1,0 +1,314 @@
+/* Google Fonts imports */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap');
+
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f8f9fa;
+    color: #202124;
+    font-family: 'Open Sans', Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-size: 14px;
+}
+
+/* Header styles */
+.app-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    color: #4285f4;
+    font-size: 20px;
+    margin-right: 10px;
+}
+
+.document-title {
+    border: none;
+    font-size: 18px;
+    font-weight: 500;
+    padding: 5px 10px;
+    width: 300px;
+    transition: border 0.2s;
+}
+
+.document-title:focus {
+    border-bottom: 2px solid #4285f4;
+    outline: none;
+}
+
+.header-actions {
+    margin-left: auto;
+    display: flex;
+    gap: 10px;
+}
+
+.focus-toggle {
+    background-color: transparent;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #5f6368;
+    padding: 6px;
+    transition: background-color 0.2s;
+}
+
+.focus-toggle:hover {
+    background-color: #f1f3f4;
+}
+
+.save-button {
+    background-color: #4285f4;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 16px;
+    transition: background-color 0.2s;
+}
+
+.save-button:hover {
+    background-color: #2b76e5;
+}
+
+/* Toolbar styles */
+.toolbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 8px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    transition: max-height 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
+    max-height: 200px; /* Adjust this value as needed */
+    overflow: hidden;
+    position: sticky;
+    top: 55px; /* Match the header height + padding */
+    z-index: 999;
+}
+
+.toolbar.focus-mode {
+    max-height: 0;
+    opacity: 0;
+    padding: 0 16px;
+    border: none;
+}
+
+.toolbar-group {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    padding-right: 10px;
+    border-right: 1px solid #e0e0e0;
+}
+
+.toolbar-group:last-child {
+    border-right: none;
+}
+
+.toolbar-button {
+    background-color: transparent;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 6px 12px;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #5f6368;
+}
+
+.toolbar-button:hover {
+    background-color: #f1f3f4;
+    color: #202124;
+}
+
+.toolbar-button.active {
+    background-color: #e8f0fe;
+    color: #1a73e8;
+}
+
+.toolbar-select {
+    background-color: #f1f3f4;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 6px 12px;
+    min-width: 120px;
+    color: #3c4043;
+}
+
+.toolbar-select:focus {
+    outline: none;
+    border: 1px solid #4285f4;
+}
+
+/* Editor styles */
+.editor-container {
+    background-color: #ffffff;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    flex-grow: 1;
+    margin: 32px auto;
+    max-width: 850px;
+    min-height: 1100px; /* Approximately A4 size */
+    padding: 60px;
+    width: calc(100% - 64px);
+    transition: margin 0.3s ease;
+}
+
+.editor-container.focus-mode {
+    margin-top: 16px;
+}
+
+.editor {
+    height: 100%;
+    min-height: 980px;
+    outline: none;
+    overflow-y: auto;
+    line-height: 1.5;
+}
+
+/* Editor content styles */
+.editor h1 {
+    font-size: 26px;
+    margin-bottom: 16px;
+    color: #202124;
+}
+
+.editor h2 {
+    font-size: 22px;
+    margin-bottom: 14px;
+    color: #202124;
+}
+
+.editor h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: #202124;
+}
+
+.editor h4 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #202124;
+}
+
+.editor h5 {
+    font-size: 14px;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #202124;
+}
+
+.editor h6 {
+    font-size: 13px;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #5f6368;
+}
+
+.editor p {
+    margin-bottom: 8px;
+}
+
+.editor ul, .editor ol {
+    margin-left: 20px;
+    margin-bottom: 8px;
+}
+
+/* Status bar */
+.status-bar {
+    background-color: #ffffff;
+    border-top: 1px solid #e0e0e0;
+    color: #5f6368;
+    font-size: 12px;
+    padding: 8px 16px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Focus mode body class */
+body.focus-mode .app-header {
+    background-color: #f8f9fa;
+    box-shadow: none;
+    border-bottom: none;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .editor-container {
+        margin: 16px auto;
+        padding: 30px;
+        width: calc(100% - 32px);
+    }
+
+    .toolbar {
+        padding: 8px;
+        gap: 5px;
+    }
+
+    .toolbar-group {
+        padding-right: 5px;
+    }
+    
+    .toolbar-button {
+        padding: 6px 8px;
+    }
+    
+    .toolbar-select {
+        min-width: auto;
+        padding: 6px 8px;
+    }
+    
+    .document-title {
+        width: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .editor-container {
+        padding: 15px;
+    }
+    
+    .document-title {
+        width: 150px;
+        font-size: 16px;
+    }
+    
+    .header-actions .save-button span {
+        display: none;
+    }
+    
+    .toolbar-group {
+        border-right: none;
+        margin-bottom: 5px;
+    }
+    
+    .toolbar {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+

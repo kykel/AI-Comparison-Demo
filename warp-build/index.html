@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A Google Docs style web-based text editor">
+    <title>Document Editor</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Application header with document title -->
+    <header class="app-header">
+        <div class="logo">
+            <i class="fas fa-file-alt"></i>
+        </div>
+        <input type="text" class="document-title" value="Untitled document" spellcheck="false">
+        <div class="header-actions">
+            <button id="focus-mode-toggle" class="focus-toggle" title="Toggle focus mode">
+                <i class="fas fa-compress"></i>
+            </button>
+            <button class="save-button" title="Save document">
+                <i class="fas fa-save"></i> Save
+            </button>
+        </div>
+    </header>
+
+    <!-- Formatting toolbar -->
+    <div class="toolbar" id="toolbar">
+        <!-- Font controls -->
+        <div class="toolbar-group">
+            <select id="font-family" class="toolbar-select" title="Font family">
+                <option value="Arial, sans-serif">Arial</option>
+                <option value="'Times New Roman', serif">Times New Roman</option>
+                <option value="'Courier New', monospace">Courier New</option>
+                <option value="Georgia, serif">Georgia</option>
+                <option value="Verdana, sans-serif">Verdana</option>
+                <option value="'Trebuchet MS', sans-serif">Trebuchet MS</option>
+                <option value="'Comic Sans MS', cursive">Comic Sans MS</option>
+                <option value="Impact, fantasy">Impact</option>
+            </select>
+
+            <select id="font-size" class="toolbar-select" title="Font size">
+                <option value="8px">8</option>
+                <option value="10px">10</option>
+                <option value="12px">12</option>
+                <option value="14px" selected>14</option>
+                <option value="18px">18</option>
+                <option value="24px">24</option>
+                <option value="36px">36</option>
+                <option value="48px">48</option>
+                <option value="72px">72</option>
+            </select>
+        </div>
+
+        <!-- Text formatting -->
+        <div class="toolbar-group">
+            <button id="bold-button" class="toolbar-button" title="Bold (Ctrl+B)">
+                <i class="fas fa-bold"></i>
+            </button>
+            <button id="italic-button" class="toolbar-button" title="Italic (Ctrl+I)">
+                <i class="fas fa-italic"></i>
+            </button>
+            <button id="underline-button" class="toolbar-button" title="Underline (Ctrl+U)">
+                <i class="fas fa-underline"></i>
+            </button>
+        </div>
+
+        <!-- Text alignment -->
+        <div class="toolbar-group">
+            <button id="align-left-button" class="toolbar-button" title="Align left">
+                <i class="fas fa-align-left"></i>
+            </button>
+            <button id="align-center-button" class="toolbar-button" title="Align center">
+                <i class="fas fa-align-center"></i>
+            </button>
+            <button id="align-right-button" class="toolbar-button" title="Align right">
+                <i class="fas fa-align-right"></i>
+            </button>
+        </div>
+
+        <!-- Headers -->
+        <div class="toolbar-group">
+            <select id="header-select" class="toolbar-select" title="Header styles">
+                <option value="">Normal text</option>
+                <option value="h1">Heading 1</option>
+                <option value="h2">Heading 2</option>
+                <option value="h3">Heading 3</option>
+                <option value="h4">Heading 4</option>
+                <option value="h5">Heading 5</option>
+                <option value="h6">Heading 6</option>
+            </select>
+        </div>
+
+        <!-- Lists -->
+        <div class="toolbar-group">
+            <button id="bullet-list-button" class="toolbar-button" title="Bullet list">
+                <i class="fas fa-list-ul"></i>
+            </button>
+            <button id="numbered-list-button" class="toolbar-button" title="Numbered list">
+                <i class="fas fa-list-ol"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Document editor area -->
+    <div class="editor-container">
+        <div id="editor" class="editor" contenteditable="true" spellcheck="true">
+            <p>Start typing your document here...</p>
+        </div>
+    </div>
+    
+    <!-- Status bar -->
+    <div class="status-bar">
+        <span id="edit-status">Document ready</span>
+        <span id="word-count">Words: 5</span>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
+
