@@ -1,0 +1,40 @@
+<!-- public/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Collaborative Editor</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        textarea { width: 80%; height: 400px; padding: 10px; font-size: 16px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+    <h1>Simple Collaborative Editor</h1>
+    <textarea id="editor" placeholder="Start typing..."></textarea>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        const editor = document.getElementById('editor');
+        let isUpdating = false; // Flag to prevent self-updates from triggering new emits
+
+        // When the server sends initial document content or updates
+        socket.on('document-content', (content) => {
+            if (editor.value !== content) {
+                isUpdating = true;
+                editor.value = content;
+                isUpdating = false;
+            }
+        });
+
+        // When the user types in the editor
+        editor.addEventListener('input', () => {
+            if (!isUpdating) {
+                socket.emit('text-change', editor.value);
+            }
+        });
+    </script>
+</body>
+</html>

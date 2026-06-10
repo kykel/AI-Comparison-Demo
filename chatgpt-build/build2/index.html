@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Docs Clone</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f3f4;
+}
+
+.header {
+    background: white;
+    border-bottom: 1px solid #ddd;
+    padding: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.toolbar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+button, select {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #f0f0f0;
+}
+
+#title {
+    width: 100%;
+    font-size: 24px;
+    border: none;
+    outline: none;
+    margin-bottom: 10px;
+    padding: 5px;
+}
+
+.document-container {
+    display: flex;
+    justify-content: center;
+    padding: 30px;
+}
+
+#editor {
+    width: 850px;
+    min-height: 1100px;
+    background: white;
+    padding: 80px;
+    box-shadow: 0 0 10px rgba(0,0,0,.15);
+    outline: none;
+    line-height: 1.6;
+}
+
+.status {
+    margin-top: 10px;
+    color: #666;
+    font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+
+<input id="title" value="Untitled Document">
+
+<div class="toolbar">
+
+<button onclick="format('bold')"><b>B</b></button>
+
+<button onclick="format('italic')"><i>I</i></button>
+
+<button onclick="format('underline')"><u>U</u></button>
+
+<button onclick="format('justifyLeft')">⬅</button>
+
+<button onclick="format('justifyCenter')">⬌</button>
+
+<button onclick="format('justifyRight')">➡</button>
+
+<button onclick="format('insertUnorderedList')">• List</button>
+
+<button onclick="format('undo')">↶</button>
+
+<button onclick="format('redo')">↷</button>
+
+<select onchange="changeFontSize(this.value)">
+    <option value="1">8</option>
+    <option value="2">10</option>
+    <option value="3" selected>12</option>
+    <option value="4">14</option>
+    <option value="5">18</option>
+    <option value="6">24</option>
+    <option value="7">36</option>
+</select>
+
+<button onclick="saveDoc()">Save</button>
+
+</div>
+
+<div class="status">
+    <span id="saveStatus">Saved</span> |
+    <span id="wordCount">0 words</span>
+</div>
+
+</div>
+
+<div class="document-container">
+
+<div id="editor" contenteditable="true">
+Start typing...
+</div>
+
+</div>
+
+<script>
+
+const editor = document.getElementById("editor");
+const title = document.getElementById("title");
+const saveStatus = document.getElementById("saveStatus");
+const wordCount = document.getElementById("wordCount");
+
+function format(command) {
+    document.execCommand(command, false, null);
+    editor.focus();
+}
+
+function changeFontSize(size) {
+    document.execCommand("fontSize", false, size);
+    editor.focus();
+}
+
+function saveDoc() {
+    localStorage.setItem("doc-content", editor.innerHTML);
+    localStorage.setItem("doc-title", title.value);
+
+    saveStatus.textContent = "Saved ✓";
+
+    setTimeout(() => {
+        saveStatus.textContent = "Saved";
+    }, 1500);
+}
+
+function loadDoc() {
+    const content = localStorage.getItem("doc-content");
+    const docTitle = localStorage.getItem("doc-title");
+
+    if (content) editor.innerHTML = content;
+    if (docTitle) title.value = docTitle;
+
+    updateWordCount();
+}
+
+function updateWordCount() {
+    const text = editor.innerText.trim();
+
+    if (!text) {
+        wordCount.textContent = "0 words";
+        return;
+    }
+
+    const words = text.split(/\s+/).length;
+    wordCount.textContent = `${words} words`;
+}
+
+editor.addEventListener("input", () => {
+    updateWordCount();
+    saveStatus.textContent = "Editing...";
+});
+
+let autoSave;
+
+editor.addEventListener("keyup", () => {
+    clearTimeout(autoSave);
+
+    autoSave = setTimeout(() => {
+        saveDoc();
+    }, 1000);
+});
+
+title.addEventListener("keyup", () => {
+    clearTimeout(autoSave);
+
+    autoSave = setTimeout(() => {
+        saveDoc();
+    }, 1000);
+});
+
+loadDoc();
+
+</script>
+
+</body>
+</html>

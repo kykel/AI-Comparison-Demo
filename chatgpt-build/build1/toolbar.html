@@ -1,0 +1,19 @@
+<div className="toolbar">
+  <button onClick={() => editor.chain().focus().toggleBold().run()}>
+    Bold
+  </button>
+
+  <button onClick={() => editor.chain().focus().toggleItalic().run()}>
+    Italic
+  </button>
+
+  <select
+    onChange={(e) =>
+      editor.chain().focus().setFontFamily(e.target.value).run()
+    }
+  >
+    <option>Arial</option>
+    <option>Times New Roman</option>
+    <option>Calibri</option>
+  </select>
+</div>
